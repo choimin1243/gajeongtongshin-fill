@@ -382,6 +382,9 @@ def main():
                         help='header.xml을 지정 경로로 추출')
     parser.add_argument('--extract-section', metavar='PATH',
                         help='section0.xml을 지정 경로로 추출')
+    parser.add_argument('--dump-texts', metavar='PATH',
+                        help='section0.xml 의 모든 <hp:t> 를 JSON 으로 덤프 (AI 분류용). '
+                             '형식: [{"idx":0, "text":"...", "in_table":true, "parent_paraPr":"24", "run_charPr":"13"}, ...]')
     args = parser.parse_args()
 
     if not os.path.exists(args.input):
@@ -411,6 +414,34 @@ def main():
         if args.extract_section:
             shutil.copy2(section_path, args.extract_section)
             print(f"section0.xml → {args.extract_section}")
+
+        if args.dump_texts:
+            import json as _json
+            items = []
+            for i, t in enumerate(section_root.findall('.//hp:t', NS)):
+                run = t.getparent()
+                p = run.getparent() if run is not None else None
+                # 테이블 내부 여부 — 조상 hp:tbl 이 있나
+                in_table = False
+                cur = t
+                while cur is not None:
+                    if cur.tag == f'{{{NS["hp"]}}}tbl':
+                        in_table = True
+                        break
+                    cur = cur.getparent()
+                items.append({
+                    "idx": i,
+                    "text": t.text or "",
+                    "in_table": in_table,
+                    "parent_paraPr": p.get("paraPrIDRef") if p is not None else None,
+                    "run_charPr": run.get("charPrIDRef") if run is not None else None,
+                })
+            with open(args.dump_texts, "w", encoding="utf-8") as f:
+                _json.dump(items, f, ensure_ascii=False, indent=2)
+            print(f"hp:t dump ({len(items)}개) → {args.dump_texts}")
+            # dump 만 요청하면 analysis 스킵
+            if not (args.extract_header or args.extract_section):
+                return
 
         # Analysis output
         print("=" * 64)

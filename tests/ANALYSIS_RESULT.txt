@@ -1,0 +1,89 @@
+================================================================================
+HWPX 파일 분석: 녹색어머니회_모집_가정통신문_최종.hwpx
+================================================================================
+
+파일: Contents/header.xml에서 추출
+
+1. paraPr id="24" - 단락 스타일 정의
+================================================================================
+
+XML 원문:
+<hh:paraPr id="24" tabPrIDRef="1" condense="70" fontLineHeight="0" snapToGrid="1" suppressLineNumbers="0" checked="0" textDir="LTR">
+<hh:align horizontal="JUSTIFY" vertical="BASELINE"/>
+<hh:heading type="NONE" idRef="0" level="0"/>
+<hh:breakSetting breakLatinWord="KEEP_WORD" breakNonLatinWord="BREAK_WORD" widowOrphan="0" keepWithNext="0" keepLines="0" pageBreakBefore="0" lineWrap="BREAK"/>
+<hh:autoSpacing eAsianEng="0" eAsianNum="0"/>
+<hp:switch>
+<hp:case hp:required-namespace="http://www.hancom.co.kr/hwpml/2016/HwpUnitChar">
+<hh:margin>
+<hc:intent value="-4115" unit="HWPUNIT"/>
+<hc:left value="200" unit="HWPUNIT"/>
+<hc:right value="200" unit="HWPUNIT"/>
+<hc:prev value="0" unit="HWPUNIT"/>
+<hc:next value="0" unit="HWPUNIT"/>
+</hh:margin>
+<hh:lineSpacing type="PERCENT" value="125" unit="HWPUNIT"/>
+</hp:case>
+<hp:default>
+<hh:margin>
+<hc:intent value="-8230" unit="HWPUNIT"/>
+<hc:left value="400" unit="HWPUNIT"/>
+<hc:right value="400" unit="HWPUNIT"/>
+<hc:prev value="0" unit="HWPUNIT"/>
+<hc:next value="0" unit="HWPUNIT"/>
+</hh:margin>
+<hh:lineSpacing type="PERCENT" value="125" unit="HWPUNIT"/>
+</hp:default>
+</hp:switch>
+<hh:border borderFillIDRef="3" offsetLeft="0" offsetRight="0" offsetTop="0" offsetBottom="0" connect="0" ignoreMargin="0"/>
+</hh:paraPr>
+
+주요 속성:
+- align horizontal: JUSTIFY (양쪽 정렬)
+- indent intent: -4115 (HwpUnitChar), -8230 (default) - 음수값(왼쪽 내어쓰기)
+- indent left: 200 (HwpUnitChar), 400 (default)
+- indent right: 200 (HwpUnitChar), 400 (default)
+- indent prev/next: 0 (앞/뒤 간격 없음)
+- lineSpacing: type="PERCENT" value="125" (125% 줄간격)
+- borderFillIDRef: 3
+- charPrIDRef: 참조 없음 (하위 요소로 charPr이 없음)
+
+해석 (50자 이내):
+정렬: 양쪽 정렬. 들여쓰기: 왼쪽 -4115/-8230. 줄간격: 125%.
+
+
+2. charPr id="13" - 글자 스타일 정의
+================================================================================
+
+XML 원문:
+<hh:charPr id="13" height="1100" textColor="#000000" shadeColor="none" useFontSpace="0" useKerning="0" symMark="NONE" borderFillIDRef="3">
+<hh:fontRef hangul="2" latin="2" hanja="1" japanese="1" other="1" symbol="1" user="1"/>
+<hh:ratio hangul="100" latin="100" hanja="100" japanese="100" other="100" symbol="100" user="100"/>
+<hh:spacing hangul="0" latin="0" hanja="0" japanese="0" other="0" symbol="0" user="0"/>
+<hh:relSz hangul="100" latin="100" hanja="100" japanese="100" other="100" symbol="100" user="100"/>
+<hh:offset hangul="0" latin="0" hanja="0" japanese="0" other="0" symbol="0" user="0"/>
+<hh:underline type="NONE" shape="SOLID" color="#000000"/>
+<hh:strikeout shape="NONE" color="#000000"/>
+<hh:outline type="NONE"/>
+<hh:shadow type="NONE" color="#B2B2B2" offsetX="10" offsetY="10"/>
+</hh:charPr>
+
+주요 속성:
+- height: 1100 (11pt, HWPUNIT 기준)
+- textColor: #000000 (검은색)
+- shadeColor: none (음영색 없음)
+- fontRef - 글꼴 ID: hangul="2" (맑은 고딕), latin="2", hanja="1", 기타 다국어 지원
+- ratio: 모두 100% (기본 비율)
+- spacing: 모두 0 (자간 없음)
+- relSz: 모두 100% (상대 크기)
+- offset: 모두 0 (위치 이동 없음)
+- underline: 없음 (type="NONE")
+- strikeout: 없음 (shape="NONE")
+- outline: 없음
+- shadow: 없음 (type="NONE")
+- borderFillIDRef: 3
+
+해석 (50자 이내):
+본문 텍스트. 글꼴: 맑은 고딕, 크기: 11pt, 색: 검정색.
+
+================================================================================

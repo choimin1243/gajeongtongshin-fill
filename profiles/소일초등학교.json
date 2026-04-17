@@ -1,0 +1,19 @@
+{
+  "_설명": "소일초등학교 가정통신문 양식. 소일초_학부모설명회_안내.hwpx 에서 자동 감지·등록.",
+  "_등록일": "2026-04-17",
+  "_원본파일": "소일초_학부모설명회_안내.hwpx",
+  "학교명": "소일초등학교",
+  "학교명_축약": "소일교육",
+  "슬로건": "배움과 나눔으로 꿈을 키우는 소일교육",
+  "URL": "",
+  "전화번호": "070-7099-8388",
+  "배너": "High Ability Happy Art",
+  "배너2": "Heart Open Health Okay",
+  "배너2_축약": "하하호호",
+  "학교장": "소일초등학교장",
+  "scaffold_hwpx": "templates/schools/소일초등학교/scaffold.hwpx",
+  "로고_파일": "templates/schools/소일초등학교/logo.jpg",
+  "BinData_이미지": [
+    "templates/schools/소일초등학교/BinData/image1.jpg"
+  ]
+}

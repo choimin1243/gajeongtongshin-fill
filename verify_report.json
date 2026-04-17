@@ -1,0 +1,39 @@
+{
+  "output": "C:\\Users\\a\\Desktop\\부천FC1995_축구클리닉_이음학교ver.hwpx",
+  "reference": null,
+  "data_file": "profiles\\인천이음초등학교.json",
+  "overall": false,
+  "agents": [
+    {
+      "agent": "1",
+      "name": "구조 검증",
+      "passed": true,
+      "stdout": "VALID: C:\\Users\\a\\Desktop\\부천FC1995_축구클리닉_이음학교ver.hwpx\n  All structural checks passed.",
+      "stderr": ""
+    },
+    {
+      "agent": "2",
+      "name": "서식 드리프트 검증",
+      "passed": null,
+      "skipped": true,
+      "reason": "레퍼런스 HWPX 없음"
+    },
+    {
+      "agent": "3",
+      "name": "내용 확인",
+      "passed": false,
+      "found": [
+        "학교명='인천이음초등학교'",
+        "학교명_축약='이음학교'",
+        "슬로건='함께 걷고 나누는 꿈키움 행복 이음학교'",
+        "전화번호='032) 870-8400'",
+        "배너='배움·이해·실천·공감'",
+        "학교장='인천이음초등학교장'"
+      ],
+      "missing": [
+        "URL='http://ieum.icees.kr'",
+        "로고_파일='templates/가정통신문/BinData/image1.JPG'"
+      ]
+    }
+  ]
+}

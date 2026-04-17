@@ -1,0 +1,33 @@
+{
+  "output": "tests\\result_test.hwpx",
+  "reference": null,
+  "data_file": "tests\\sample_person.json",
+  "overall": true,
+  "agents": [
+    {
+      "agent": "1",
+      "name": "구조 검증",
+      "passed": true,
+      "stdout": "VALID: tests\\result_test.hwpx\n  All structural checks passed.",
+      "stderr": ""
+    },
+    {
+      "agent": "2",
+      "name": "서식 드리프트 검증",
+      "passed": null,
+      "skipped": true,
+      "reason": "레퍼런스 HWPX 없음"
+    },
+    {
+      "agent": "3",
+      "name": "내용 확인",
+      "passed": true,
+      "found": [
+        "문서제목='2026학년도 현장체험학습 안내'",
+        "날짜='2026. 4. 16.'",
+        "학교장='인천이음초등학교장'"
+      ],
+      "missing": []
+    }
+  ]
+}

@@ -42,7 +42,7 @@ SKILL_DIR = SCRIPT_DIR.parent
 TEMPLATES_DIR = SKILL_DIR / "templates"
 BASE_DIR = TEMPLATES_DIR / "base"
 
-AVAILABLE_TEMPLATES = ["gonmun", "report", "minutes"]
+AVAILABLE_TEMPLATES = ["gonmun", "report", "minutes", "가정통신문"]
 
 
 def validate_xml(filepath: Path) -> None:
@@ -185,6 +185,60 @@ def build(
                 if overlay_file.is_file() and overlay_file.suffix == ".xml":
                     dest = work / "Contents" / overlay_file.name
                     shutil.copy2(overlay_file, dest)
+
+            # If template has a reference HWPX, extract BinData (images) from it
+            for ref_hwpx in overlay_dir.glob("*.hwpx"):
+                with ZipFile(ref_hwpx, "r") as rz:
+                    for name in rz.namelist():
+                        if name.startswith("BinData/"):
+                            target = work / name
+                            target.parent.mkdir(parents=True, exist_ok=True)
+                            target.write_bytes(rz.read(name))
+                break  # Use only the first .hwpx found
+
+        # 2b. Register BinData entries in content.hpf manifest
+        bindata_dir = work / "BinData"
+        if bindata_dir.is_dir():
+            hpf_path = work / "Contents" / "content.hpf"
+            hpf_tree = etree.parse(str(hpf_path))
+            hpf_root = hpf_tree.getroot()
+            ns_opf = {"opf": "http://www.idpf.org/2007/opf/"}
+            manifest_el = hpf_root.find(".//opf:manifest", ns_opf)
+            if manifest_el is not None:
+                existing_hrefs = {
+                    item.get("href")
+                    for item in manifest_el.findall("opf:item", ns_opf)
+                }
+                mime_map = {
+                    ".jpg": "image/jpg", ".jpeg": "image/jpg",
+                    ".png": "image/png", ".gif": "image/gif",
+                    ".bmp": "image/bmp", ".tif": "image/tiff",
+                    ".tiff": "image/tiff", ".emf": "image/x-emf",
+                    ".wmf": "image/x-wmf",
+                }
+                for bin_file in sorted(bindata_dir.iterdir()):
+                    if not bin_file.is_file():
+                        continue
+                    href = f"BinData/{bin_file.name}"
+                    if href in existing_hrefs:
+                        continue
+                    ext = bin_file.suffix.lower()
+                    media_type = mime_map.get(ext, "application/octet-stream")
+                    item_id = bin_file.stem
+                    item_el = etree.SubElement(
+                        manifest_el,
+                        "{http://www.idpf.org/2007/opf/}item",
+                        id=item_id,
+                        href=href,
+                    )
+                    item_el.set("media-type", media_type)
+                    item_el.set("isEmbeded", "1")
+                hpf_tree.write(
+                    str(hpf_path),
+                    pretty_print=True,
+                    xml_declaration=True,
+                    encoding="UTF-8",
+                )
 
         # 3. Apply custom overrides
         if header_override:
